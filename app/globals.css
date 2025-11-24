@@ -1,0 +1,117 @@
+:root {
+  --bg: #0b0c10;
+  --fg: #e6edf3;
+  --accent: #ff4d4f;
+  --accent-2: #3fa7ff;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(#f3f7ff, #dfeaff 40%, #b0d0ff);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 960px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.subtitle {
+  pointer-events: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  backdrop-filter: blur(6px) saturate(140%);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: clamp(14px, 2.3vw, 20px);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.speaker {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.btn {
+  pointer-events: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px var(--shadow);
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.2s ease;
+  font-weight: 600;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  background: #fff;
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+canvas {
+  display: block;
+}
+
